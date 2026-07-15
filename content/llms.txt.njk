@@ -1,0 +1,24 @@
+---
+permalink: /llms.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# Yonatan Lourie
+
+> AI Researcher at Tavily building web infrastructure for agents. MSc in Statistics & Data Science from Tel Aviv University (Dead Sea Scrolls authorship attribution with NLP and Graph Neural Networks). This site collects writing on machine learning, clustering, NLP, and ML engineering.
+
+## Blog
+{% for post in collections.posts | reverse %}
+- [{{ post.data.title }}]({{ post.url | htmlBaseUrl(metadata.url) }}): {{ post.data.description }}
+{%- endfor %}
+
+## Pages
+
+- [About]({{ "/about/" | htmlBaseUrl(metadata.url) }}): who I am and what I work on.
+- [Now]({{ "/now.html" | htmlBaseUrl(metadata.url) }}): what I'm focused on at the moment.
+- [Projects]({{ "/projects/" | htmlBaseUrl(metadata.url) }}): selected projects and code.
+- [Links]({{ "/Links/" | htmlBaseUrl(metadata.url) }}): things worth reading and following.
+
+## Optional
+
+- [Full text of all posts]({{ "/llms-full.txt" | htmlBaseUrl(metadata.url) }}): every post concatenated as raw Markdown.
