@@ -1,0 +1,22 @@
+---
+permalink: /llms-full.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# Yonatan Lourie — Full Blog Text
+
+> Every post on yonatanlou.github.io concatenated as raw Markdown, newest first.
+{% for post in collections.posts | reverse %}
+
+---
+
+# {{ post.data.title }}
+
+- URL: {{ post.url | htmlBaseUrl(metadata.url) }}
+- Published: {{ post.date | htmlDateString }}
+{%- if post.data.description %}
+- Summary: {{ post.data.description }}
+{%- endif %}
+
+{{ post.rawInput | safe }}
+{%- endfor %}

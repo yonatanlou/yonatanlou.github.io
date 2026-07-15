@@ -1,0 +1,58 @@
+{%- if tags and "posts" in tags -%}
+{#- Blog post pages -> BlogPosting -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ title | dump | safe }},
+  "description": {{ (description or metadata.description) | dump | safe }},
+  "datePublished": {{ (page.date | htmlDateString) | dump | safe }},
+  "dateModified": {{ (page.date | htmlDateString) | dump | safe }},
+  "url": {{ (page.url | htmlBaseUrl(metadata.url)) | dump | safe }},
+  "mainEntityOfPage": {{ (page.url | htmlBaseUrl(metadata.url)) | dump | safe }},
+  "inLanguage": {{ metadata.language | dump | safe }},
+{%- set postKeywords = tags | filterTagList | join(", ") %}
+{%- if postKeywords | length %}
+  "keywords": {{ postKeywords | dump | safe }},
+{%- endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ metadata.author.name | dump | safe }},
+    "url": {{ metadata.author.url | dump | safe }},
+    "sameAs": {{ metadata.sameAs | dump | safe }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ metadata.author.name | dump | safe }},
+    "url": {{ metadata.url | dump | safe }}
+  }
+}
+</script>
+{%- else -%}
+{#- All other pages -> WebSite + Person -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": {{ metadata.title | dump | safe }},
+      "url": {{ metadata.url | dump | safe }},
+      "description": {{ metadata.description | dump | safe }},
+      "inLanguage": {{ metadata.language | dump | safe }},
+      "author": { "@type": "Person", "name": {{ metadata.author.name | dump | safe }} }
+    },
+    {
+      "@type": "Person",
+      "name": {{ metadata.author.name | dump | safe }},
+      "url": {{ metadata.author.url | dump | safe }},
+      "email": {{ metadata.author.email | dump | safe }},
+      "jobTitle": "AI Researcher",
+      "worksFor": { "@type": "Organization", "name": "Tavily", "url": "https://www.tavily.com/" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tel Aviv University" },
+      "sameAs": {{ metadata.sameAs | dump | safe }}
+    }
+  ]
+}
+</script>
+{%- endif -%}
