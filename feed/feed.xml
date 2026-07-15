@@ -12,9 +12,9 @@
   </author>
   <entry>
     <title>How you can run the same Python distribution on EKS and AWS Lambda (using UV)</title>
-    <link href="https://yonatanlou.github.io/blog/how-you-can-run-the-same-python-distribution-on-eks-and-aws-lambda/%03how_you_can_run_the_same_python_distribution_on_eks_and_aws_lambda/" />
+    <link href="https://yonatanlou.github.io/blog/how-you-can-run-the-same-python-distribution-on-eks-and-aws-lambda/how_you_can_run_the_same_python_distribution_on_eks_and_aws_lambda/" />
     <updated>2025-11-08T00:00:00Z</updated>
-    <id>https://yonatanlou.github.io/blog/how-you-can-run-the-same-python-distribution-on-eks-and-aws-lambda/%03how_you_can_run_the_same_python_distribution_on_eks_and_aws_lambda/</id>
+    <id>https://yonatanlou.github.io/blog/how-you-can-run-the-same-python-distribution-on-eks-and-aws-lambda/how_you_can_run_the_same_python_distribution_on_eks_and_aws_lambda/</id>
     <content type="html">&lt;p&gt;I recently tackled a problem that ate up a few hours of my day, and I&#39;m documenting the solution for anyone who hits this same wall in the future.&lt;/p&gt;
 &lt;h2 id=&quot;the-setup&quot;&gt;The Setup&lt;/h2&gt;
 &lt;p&gt;I&#39;m doing my development with &lt;code&gt;uv&lt;/code&gt;, and I was working on a microservice that serves an ML model via API. It&#39;s a FastAPI application running at on an EKS cluster in Kubernetes. Everything was working great.&lt;/p&gt;
